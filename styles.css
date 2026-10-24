@@ -178,13 +178,6 @@ section { position: relative; padding: clamp(96px, 11vw, 160px) var(--lado); }
 .etiqueta-1 { left: 2%; top: 16%; rotate: -4deg; }
 .etiqueta-2 { right: 4%; bottom: 20%; rotate: 3deg; gap: 10px; }
 /* selo giratório (inspirado no "Spinning Text With Icon" do 21st.dev) */
-.selo { position: absolute; z-index: 3; left: 4%; bottom: 4%; width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; text-decoration: none; background: var(--ketchup); box-shadow: 0 20px 40px -14px rgba(230, 58, 31, .7); }
-.selo > svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: gira 16s linear infinite; }
-.selo:hover > svg { animation-duration: 5s; }
-.selo text { font-size: 15.5px; font-weight: 800; letter-spacing: .12em; fill: #fff4e6; font-variation-settings: "wdth" 85; }
-.selo-meio { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--queijo); color: var(--chapa); transition: transform .5s var(--mola); }
-.selo:hover .selo-meio { transform: rotate(-45deg) scale(1.1); }
-.selo-meio .lucide { width: 26px; height: 26px; }
 @keyframes gira { to { transform: rotate(360deg); } }
 
 /* ---------- faixa ---------- */
@@ -448,9 +441,6 @@ section { position: relative; padding: clamp(96px, 11vw, 160px) var(--lado); }
   .marca { font-size: 26px; }
   .hero h1 { font-size: clamp(52px, 15vw, 76px); }
   .hero-prova { align-items: flex-start; }
-  .selo { width: 116px; height: 116px; left: 0; bottom: 12%; }
-  .selo text { font-size: 15px; }
-  .selo-meio { width: 44px; height: 44px; }
   .etiqueta { font-size: 13px; padding: 8px 12px; }
   .etiqueta-1 { left: 0; top: 10%; }
   .etiqueta-2 { right: 0; bottom: 16%; }

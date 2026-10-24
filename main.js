@@ -481,7 +481,6 @@ function entradaInicio() {
     .fromTo('.hero-foto-mov', { clipPath: 'inset(50% 50% 50% 50% round 40%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0% round 0%)', scale: 1, duration: 1.5, ease: 'expo.inOut' }, 0)
     .from('.hero-lead, .hero-acoes, .hero-prova', { y: 30, opacity: 0, duration: 1, stagger: 0.08 }, 0.45)
     .from('.etiqueta', { scale: 0, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(2)' }, 0.9)
-    .from('.selo', { scale: 0, rotate: -120, duration: 1.1, ease: 'back.out(1.6)' }, 1)
     .from('.topo', { y: -30, opacity: 0, duration: 0.8 }, 0.2);
 }
 (function abertura() {
