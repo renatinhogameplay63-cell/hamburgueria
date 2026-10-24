@@ -1,0 +1,315 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruta Smash Burger</title>
+<meta name="description" content="Smash burger de bairro na Vila Madalena. Blend de 90 g prensado na chapa a 230 °C, pão de batata e queijo que escorre. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314110f'/%3E%3Cpath d='M6 13c0-5 4.5-8 10-8s10 3 10 8z' fill='%23ffb627'/%3E%3Crect x='5' y='15' width='22' height='4' rx='2' fill='%23e63a1f'/%3E%3Cpath d='M6 21h20c0 3-2 5-5 5H11c-3 0-5-2-5-5z' fill='%23ffb627'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,500..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="styles.css?v=17">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- abertura rápida: a chapa esquenta enquanto a página carrega -->
+<div class="abertura" id="abertura" aria-hidden="true">
+  <p class="abertura-texto">Esquentando a chapa</p>
+  <p class="abertura-num"><span id="abertura-num">0</span><small>°C</small></p>
+</div>
+
+<div class="progresso" id="progresso" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Bruta Smash Burger, início">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 17C5 9.5 11.5 5 20 5s15 4.5 15 12z" fill="var(--queijo)"/><circle cx="14" cy="11" r="1.2" fill="var(--chapa)"/><circle cx="20" cy="9" r="1.2" fill="var(--chapa)"/><circle cx="26" cy="11" r="1.2" fill="var(--chapa)"/><path d="M4 20.5h32l-3 3.5-3-2-3 2.5-3-2.5-3 2.5-3-2.5-3 2.5-3-2-3 2z" fill="var(--queijo-escuro)"/><rect x="4" y="24" width="32" height="5" rx="2.5" fill="var(--ketchup)"/><path d="M5 31h30c0 2.8-2.2 5-5 5H10c-2.8 0-5-2.2-5-5z" fill="var(--queijo)"/></svg>
+    <span>Bruta</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#sobre">Sobre</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#avaliacoes">Avaliações</a>
+    <a href="#onde">Onde estamos</a>
+  </nav>
+  <p class="status" id="status"><span class="status-ponto"></span><span id="status-texto">Conferindo horário…</span></p>
+  <button class="sacola-botao" id="abre-sacola" type="button" aria-label="Abrir sacola">
+    <i data-lucide="shopping-bag"></i>
+    <span class="sacola-qtd" id="sacola-qtd">0</span>
+  </button>
+  <button class="abre-menu" id="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span></button>
+</header>
+
+<main id="conteudo">
+
+  <!-- ========== início ========== -->
+  <section class="hero" id="inicio" aria-labelledby="t-hero">
+    <div class="hero-texto">
+      <h1 id="t-hero">
+        <span class="linha"><span>Fome não</span></span>
+        <span class="linha"><span>espera. A chapa</span></span>
+        <span class="linha"><span>também <em>não.</em></span></span>
+      </h1>
+      <p class="hero-lead">Smash de bairro: 90 g de blend esmagados a 230 °C até a borda virar crosta, pão de batata selado na manteiga e cheddar pingando no papel. Zero frescura.</p>
+      <div class="hero-acoes">
+        <a class="botao botao-queijo" href="#cardapio" data-magnetico>Montar meu pedido <i data-lucide="arrow-down-right"></i></a>
+        <a class="botao botao-linha" href="#sobre" data-magnetico>Como a gente faz</a>
+      </div>
+      <div class="hero-prova">
+        <div class="rostos" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=96&h=96&fit=crop&q=60" alt="" width="48" height="48">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=96&h=96&fit=crop&q=60" alt="" width="48" height="48">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=96&h=96&fit=crop&q=60" alt="" width="48" height="48">
+        </div>
+        <p><span class="estrelas" style="--nota: 4.9" aria-hidden="true"></span><strong>4,9</strong> de 2.318 avaliações<br><span>Entrega em 25 a 35 min na Vila Madalena e arredores</span></p>
+      </div>
+    </div>
+
+    <div class="hero-foto" id="hero-foto">
+      <div class="hero-foto-mov">
+        <img src="https://images.unsplash.com/photo-1607013251379-e6eecfffe234?w=1400&q=75&auto=format&fit=crop" alt="Smash burger duplo com cheddar escorrendo e picles" width="1400" height="1050" fetchpriority="high">
+      </div>
+      <span class="fumaca f1" aria-hidden="true"></span><span class="fumaca f2" aria-hidden="true"></span><span class="fumaca f3" aria-hidden="true"></span>
+      <p class="etiqueta etiqueta-1" data-paralaxe="1.4"><i data-lucide="flame"></i> Crosta de 230 °C</p>
+      <p class="etiqueta etiqueta-2" data-paralaxe="-1"><strong>Smash Duplo</strong> R$ 34</p>
+      <a class="selo" href="#cardapio" aria-label="Peça agora: ir para o cardápio">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="selo-circulo" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+          <text><textPath href="#selo-circulo" textLength="482" lengthAdjust="spacing">PEÇA AGORA • ENTREGA EM 30 MIN •</textPath></text>
+        </svg>
+        <span class="selo-meio"><i data-lucide="arrow-down"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- faixa que corre com a rolagem -->
+  <div class="faixa" aria-hidden="true">
+    <div class="faixa-trilho" id="faixa-trilho">
+      <span>Smash duplo</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+      <span>Pão de batata</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+      <span>Cheddar inglês</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+      <span>Bacon na brasa</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+      <span>Fritas da casa</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+      <span>Molho bruto</span><svg viewBox="0 0 24 24"><path d="M12 1l2.6 7.4L22 7l-5.6 5L22 17l-7.4-1.4L12 23l-2.6-7.4L2 17l5.6-5L2 7l7.4 1.4z"/></svg>
+    </div>
+  </div>
+
+  <!-- ========== sobre ========== -->
+  <section class="sobre" id="sobre" aria-labelledby="t-sobre">
+    <div class="sobre-intro">
+      <h2 id="t-sobre">Começou num food truck com <em>uma chapa</em> e muita teimosia.</h2>
+      <div class="sobre-texto">
+        <p>Em 2019 o Caio estacionou um trailer na Rua Fradique Coutinho e decidiu vender um único lanche: smash duplo, cheddar e picles. Fila na calçada no terceiro dia.</p>
+        <p>Hoje a Bruta tem balcão, oito lanches e a mesma regra do trailer: a carne é moída de manhã e prensada na hora, na sua frente.</p>
+        <figure class="polaroide">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=800&q=70&auto=format&fit=crop" alt="Balcão da hamburgueria à noite, com luzes quentes e garrafas na parede" width="800" height="600" loading="lazy">
+          <figcaption>O balcão da Fradique, numa sexta às 21h</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- passo a passo: a rolagem vertical empurra os quadros para o lado -->
+    <div class="processo" id="processo">
+      <div class="processo-trilho" id="processo-trilho">
+        <article class="passo">
+          <p class="passo-num">90 g</p>
+          <div class="passo-foto"><img src="https://images.unsplash.com/photo-1553979459-d2229ba7433b?w=900&q=70&auto=format&fit=crop" alt="Hambúrguer de blend bovino com bacon e cheddar" width="900" height="1100" loading="lazy"></div>
+          <h3>Blend moído de manhã</h3>
+          <p>Fraldinha e acém, 80/20, moídos todo dia às 10h. Bola de 90 g, nada de disco congelado.</p>
+        </article>
+        <article class="passo">
+          <p class="passo-num">230 °C</p>
+          <div class="passo-foto"><img src="https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=900&q=70&auto=format&fit=crop" alt="Duas carnes smash com queijo derretido em camadas" width="900" height="1100" loading="lazy"></div>
+          <h3>Prensa na chapa quente</h3>
+          <p>A bola vai na chapa e leva uma prensada de espátula. Em 90 segundos a borda vira renda crocante.</p>
+        </article>
+        <article class="passo">
+          <p class="passo-num">2×</p>
+          <div class="passo-foto"><img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=900&q=70&auto=format&fit=crop" alt="Hambúrguer com queijo cremoso escorrendo pela lateral" width="900" height="1100" loading="lazy"></div>
+          <h3>Queijo que escorre</h3>
+          <p>Cheddar inglês derretido direto sobre a carne ainda na chapa. Se não escorrer, a gente refaz.</p>
+        </article>
+        <article class="passo">
+          <p class="passo-num">1 min</p>
+          <div class="passo-foto"><img src="https://images.unsplash.com/photo-1606755962773-d324e0a13086?w=900&q=70&auto=format&fit=crop" alt="Hambúrguer de frango crocante com pão brilhante" width="900" height="1100" loading="lazy"></div>
+          <h3>Pão de batata selado</h3>
+          <p>Da padaria da esquina, entregue às 17h. Vai na manteiga por um minuto para não desmanchar no molho.</p>
+        </article>
+        <article class="passo passo-fim">
+          <h3>Do balcão para a sua mão em até 35 min.</h3>
+          <a class="botao botao-queijo" href="#cardapio" data-magnetico>Ver o cardápio <i data-lucide="arrow-right"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== cardápio: papel creme, como o menu impresso do balcão ========== -->
+  <section class="cardapio" id="cardapio" aria-labelledby="t-cardapio">
+    <div class="cardapio-cab">
+      <h2 id="t-cardapio">Cardápio</h2>
+      <p>Todo lanche vem no pão de batata, com molho bruto. Toque no <strong>+</strong> para pôr na sacola.</p>
+    </div>
+    <div class="abas-rolagem">
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio" id="abas">
+        <span class="abas-marca" id="abas-marca" aria-hidden="true"></span>
+      </div>
+    </div>
+    <div class="cardapio-lista" id="cardapio-lista" role="tabpanel" aria-live="polite"></div>
+  </section>
+
+  <!-- ========== avaliações ========== -->
+  <section class="avaliacoes" id="avaliacoes" aria-labelledby="t-aval">
+    <div class="aval-resumo">
+      <h2 id="t-aval">Quem comeu, <em>voltou.</em></h2>
+      <div class="nota-grande">
+        <p class="nota-num"><span id="nota-num">4,9</span><small>/5</small></p>
+        <span class="estrelas estrelas-g" style="--nota: 4.9" aria-label="Nota 4,9 de 5"></span>
+        <p class="nota-total">2.318 avaliações no iFood e no Google</p>
+      </div>
+      <ul class="barras" aria-label="Distribuição das notas">
+        <li><span>5</span><span class="barra"><span style="--p: 86%"></span></span><span>86%</span></li>
+        <li><span>4</span><span class="barra"><span style="--p: 10%"></span></span><span>10%</span></li>
+        <li><span>3</span><span class="barra"><span style="--p: 3%"></span></span><span>3%</span></li>
+        <li><span>2</span><span class="barra"><span style="--p: 1%"></span></span><span>1%</span></li>
+        <li><span>1</span><span class="barra"><span style="--p: 0%"></span></span><span>0%</span></li>
+      </ul>
+    </div>
+    <div class="aval-colunas" id="aval-colunas"></div>
+  </section>
+
+  <!-- ========== onde estamos ========== -->
+  <section class="onde" id="onde" aria-labelledby="t-onde">
+    <div class="onde-info">
+      <h2 id="t-onde">Passa aqui.</h2>
+      <p class="onde-end"><i data-lucide="map-pin"></i> Rua Fradique Coutinho, 77<br>Vila Madalena, São Paulo</p>
+      <ul class="horarios" id="horarios"></ul>
+      <div class="onde-acoes">
+        <a class="botao botao-queijo" href="https://www.google.com/maps/search/?api=1&query=-23.5577,-46.6912" target="_blank" rel="noopener" data-magnetico>Abrir no mapa <i data-lucide="navigation"></i></a>
+        <a class="botao botao-linha" href="tel:+5511900000000" data-magnetico><i data-lucide="phone"></i> (11) 90000-0000</a>
+      </div>
+    </div>
+    <div class="mapa-moldura">
+      <div class="mapa" id="mapa" role="region" aria-label="Mapa com a localização da Bruta"></div>
+    </div>
+  </section>
+
+  <!-- ========== chamada final ========== -->
+  <section class="fome" aria-labelledby="t-fome">
+    <img class="fome-foto" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?w=1600&q=70&auto=format&fit=crop" alt="" width="1600" height="1067" loading="lazy">
+    <h2 id="t-fome">Bateu a <em>fome?</em></h2>
+    <p>A chapa já está quente. Monte a sacola e mande o pedido pelo WhatsApp.</p>
+    <a class="botao botao-queijo botao-grande" href="#cardapio" data-magnetico>Fazer meu pedido <i data-lucide="arrow-up-right"></i></a>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="rodape-grade">
+    <div>
+      <p class="rodape-frase">Smash burger de bairro desde 2019.</p>
+      <div class="redes">
+        <a href="#" aria-label="Instagram da Bruta" data-magnetico><i data-lucide="instagram"></i></a>
+        <a href="#" id="rodape-zap" target="_blank" rel="noopener" aria-label="WhatsApp da Bruta" data-magnetico><i data-lucide="message-circle"></i></a>
+      </div>
+    </div>
+    <nav class="rodape-col" aria-label="Rodapé">
+      <a href="#sobre">Sobre</a><a href="#cardapio">Cardápio</a><a href="#avaliacoes">Avaliações</a><a href="#onde">Onde estamos</a>
+    </nav>
+    <p class="rodape-col">Ter a qui, dom: 18h às 23h<br>Sex e sáb: 18h à 0h<br>Segunda: chapa fria</p>
+  </div>
+  <p class="rodape-marca" aria-hidden="true">BRUTA</p>
+  <p class="rodape-aviso">© 2026 Bruta Smash Burger. Projeto fictício: nome, endereço, telefone, preços e avaliações são de exemplo.</p>
+</footer>
+
+<!-- botão fixo de pedido no celular -->
+<button class="pedir-fixo" id="pedir-fixo" type="button"><i data-lucide="shopping-bag"></i> <span>Ver sacola</span> <strong id="pedir-fixo-total">R$ 0</strong></button>
+
+<!-- sacola -->
+<div class="sacola-fundo" id="sacola-fundo" hidden></div>
+<aside class="sacola" id="sacola" aria-label="Sacola" aria-hidden="true">
+  <header class="sacola-cab">
+    <h2>Sua sacola</h2>
+    <button type="button" id="fecha-sacola" aria-label="Fechar sacola"><i data-lucide="x"></i></button>
+  </header>
+  <div class="sacola-itens" id="sacola-itens"></div>
+  <div class="sacola-vazia" id="sacola-vazia">
+    <svg viewBox="0 0 120 90" aria-hidden="true"><path d="M14 44C14 24 34 12 60 12s46 12 46 32z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6"/><rect x="10" y="52" width="100" height="10" rx="5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6"/><path d="M14 70h92c0 7-5 12-12 12H26c-7 0-12-5-12-12z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 6"/></svg>
+    <p><strong>A sacola está vazia.</strong><br>Escolha um lanche no cardápio e toque no +.</p>
+    <a class="botao botao-linha" href="#cardapio" id="sacola-ir-cardapio">Ir para o cardápio</a>
+  </div>
+  <form class="sacola-rodape" id="sacola-form" novalidate>
+    <div class="entrega" role="radiogroup" aria-label="Entrega ou retirada">
+      <label><input type="radio" name="modo" value="Entrega" checked><span>Entrega</span></label>
+      <label><input type="radio" name="modo" value="Retirada"><span>Retirada</span></label>
+    </div>
+    <div class="campo">
+      <span id="rotulo-pagamento">Como vai pagar?</span>
+      <div class="pagamento" role="radiogroup" aria-labelledby="rotulo-pagamento">
+        <label><input type="radio" name="pagamento" value="Pix" checked><span><i data-lucide="qr-code"></i>Pix</span></label>
+        <label><input type="radio" name="pagamento" value="Cartão"><span><i data-lucide="credit-card"></i>Cartão</span></label>
+        <label><input type="radio" name="pagamento" value="Dinheiro"><span><i data-lucide="banknote"></i>Dinheiro</span></label>
+      </div>
+      <small class="dica-pagamento" id="dica-pagamento">A chave Pix vem na resposta do WhatsApp.</small>
+    </div>
+    <div class="campo" id="campo-troco" hidden>
+      <span id="rotulo-troco">Precisa de troco?</span>
+      <div class="troco-opcoes" role="radiogroup" aria-labelledby="rotulo-troco" id="troco-opcoes"></div>
+      <input name="troco" id="troco-outro" inputmode="numeric" placeholder="Troco para quanto? Ex.: 120" aria-label="Troco para quanto" hidden>
+    </div>
+    <label class="campo">Seu nome
+      <input name="nome" autocomplete="given-name" placeholder="Como chamamos você?">
+    </label>
+    <label class="campo" id="campo-endereco">Endereço de entrega
+      <input name="endereco" autocomplete="street-address" placeholder="Rua, número e complemento">
+    </label>
+    <label class="campo">Alguma observação?
+      <input name="obs" placeholder="Ex.: sem cebola no Clássico">
+    </label>
+    <p class="erro" id="sacola-erro" role="alert" hidden></p>
+    <!-- total e botão ficam presos no pé da sacola -->
+    <div class="sacola-fecha">
+      <dl class="contas">
+        <div><dt>Lanches</dt><dd id="conta-sub">R$ 0,00</dd></div>
+        <div id="linha-taxa"><dt>Entrega</dt><dd>R$ 6,00</dd></div>
+        <div id="linha-pagto"><dt>Pagamento</dt><dd id="conta-pagto">Pix</dd></div>
+        <div class="conta-total"><dt>Total</dt><dd id="conta-total">R$ 0,00</dd></div>
+      </dl>
+      <button class="botao botao-queijo botao-largo" type="submit"><i data-lucide="send"></i> Enviar pedido pelo WhatsApp</button>
+    </div>
+  </form>
+</aside>
+
+<!-- montar o lanche: adicionais antes de ir para a sacola -->
+<dialog class="montar" id="montar" aria-labelledby="montar-nome" data-lenis-prevent>
+  <form class="montar-corpo" id="montar-form" method="dialog">
+    <div class="montar-foto"><img id="montar-img" src="" alt="" width="700" height="440">
+      <button class="montar-fecha" type="button" id="montar-fecha" aria-label="Fechar"><i data-lucide="x"></i></button></div>
+    <div class="montar-info">
+      <h3 id="montar-nome"></h3>
+      <p id="montar-desc"></p>
+    </div>
+    <fieldset class="montar-extras">
+      <legend>Turbine o lanche <span>opcional</span></legend>
+      <div id="montar-lista"></div>
+    </fieldset>
+    <div class="montar-rodape">
+      <div class="qtd" aria-label="Quantidade"><button type="button" id="montar-menos" aria-label="Diminuir quantidade"><i data-lucide="minus"></i></button><output id="montar-qtd">1</output><button type="button" id="montar-mais" aria-label="Aumentar quantidade"><i data-lucide="plus"></i></button></div>
+      <button class="botao botao-queijo montar-poe" type="submit">Pôr na sacola <strong id="montar-total"></strong></button>
+    </div>
+  </form>
+</dialog>
+
+<div class="aviso-toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.min.js"></script>
+<script src="main.js?v=17"></script>
+</body>
+</html>
